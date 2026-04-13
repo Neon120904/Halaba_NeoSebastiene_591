@@ -1,0 +1,57 @@
+url - https://bihurtstlagtgwrheegt.supabase.co
+anonkey - eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpaHVydHN0bGFndGd3cmhlZWd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExNzc0MjAsImV4cCI6MjA4Njc1MzQyMH0.BYwbPT0I59LjKRIS8gSte0tlG9xCeryVQV6ZOU0YZco
+
+
+class Student{
+  final String id;
+  final String name;
+  final int age;
+  final double gpa;
+
+  Student({
+    required this.age,
+    required this.name,
+    required this.id,
+    required this.gpa,
+   });
+
+  factory Student.fromMap(Map<String, dynamic> map) {
+    return Student(
+      id: map['id'] as String,
+      name: map['name'] as String,
+      age: map['age'] as int,
+      gpa: (map['gpa'] as num).toDouble(),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {'id': id, 'name': name, 'age': age, 'gpa': gpa};
+  }
+}
+
+
+import 'package:flutter/material.dart';
+import 'package:modelhandling/screen/user_list_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://bihurtstlagtgwrheegt.supabase.co', 
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpaHVydHN0bGFndGd3cmhlZWd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzExNzc0MjAsImV4cCI6MjA4Njc1MzQyMH0.BYwbPT0I59LjKRIS8gSte0tlG9xCeryVQV6ZOU0YZco');
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData( colorScheme: .fromSeed(seedColor: Colors.deepPurple),),
+      home: StudentScreen(),
+    );
+  }
+}
